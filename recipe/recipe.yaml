@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.67b1"
+
+package:
+  name: opentelemetry-instrumentation-psycopg2
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-psycopg2/opentelemetry_instrumentation_psycopg2-${{ version }}.tar.gz
+  sha256: 53e03bf061b2577e301d974c51039baae2c03ad0acbafe402350d1853b3dc6d8
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation ==0.67b1
+    - opentelemetry-instrumentation-dbapi ==0.67b1
+
+tests:
+  - python:
+      imports:
+        - opentelemetry
+        - opentelemetry.instrumentation
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-psycopg2
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenTelemetry psycopg2 instrumentation
+  description: |
+    OpenTelemetry psycopg2 instrumentation
+  repository: https://github.com/open-telemetry/opentelemetry-python-contrib
+
+extra:
+  recipe-maintainers:
+    - conda-forge/opentelemetry-api
+    - mariusvniekerk
+    - rxm7706
